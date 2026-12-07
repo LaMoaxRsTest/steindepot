@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Steindepot</title>
+<meta name="description" content="Wertentwicklung deiner LEGO-Sets und Minifiguren-Scanner">
+<meta name="theme-color" content="#c91a09">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <span class="brick-logo" aria-hidden="true"></span>
+      <span><span class="brand-name">Steindepot</span><span class="brand-sub">Wertentwicklung deiner LEGO-Sets</span></span>
+    </a>
+    <nav class="top-actions">
+      <button class="btn" id="btn-install" type="button" hidden>App installieren</button>
+      <a class="btn" href="#figuren">Minifiguren</a>
+      <a class="btn" href="#daten">Daten</a>
+      <button class="btn primary" id="btn-add" type="button">+ Set</button>
+    </nav>
+  </header>
+  <main id="view" aria-live="polite"></main>
+  <p class="attribution">Set-Namen, Themen, Jahr und Teileanzahl: Katalog von Rebrickable.com. Deine Daten bleiben auf diesem Gerät.</p>
+</div>
+
+<dialog id="set-dialog" aria-labelledby="set-dialog-title">
+  <form id="set-form" novalidate>
+    <h2 id="set-dialog-title">Set hinzufügen</h2>
+    <div class="form-grid">
+      <label class="field">Set-Nummer*<input id="f-number" required placeholder="z. B. 75192" autocomplete="off" inputmode="numeric"></label>
+      <label class="field">Name<input id="f-name" placeholder="wird automatisch ergänzt"></label>
+      <div class="lookup" id="f-lookup" role="status" hidden></div>
+      <label class="field">Kaufpreis pro Stück (€)*<input id="f-price" inputmode="decimal" placeholder="649,99" autocomplete="off"></label>
+      <label class="field"><span>UVP pro Stück (€) <span class="hint">(optional)</span></span><input id="f-rrp" inputmode="decimal" placeholder="849,99" autocomplete="off"></label>
+      <label class="field">Anzahl<input id="f-qty" type="number" min="1" step="1" value="1"></label>
+      <label class="field">Kaufdatum<input id="f-date" type="date"></label>
+      <label class="field">Zustand
+        <select id="f-cond"><option value="new">Neu, versiegelt</option><option value="used">Gebraucht</option></select>
+      </label>
+      <div class="field full">
+        <span>Foto <span class="hint">(optional)</span></span>
+        <div class="photo-row">
+          <img class="photo-preview" id="f-photo-preview" alt="Vorschau" hidden>
+          <label class="btn">Foto aufnehmen<input id="f-photo-cam" type="file" accept="image/*" capture="environment" hidden></label>
+          <label class="btn">Aus Galerie<input id="f-photo-gal" type="file" accept="image/*" hidden></label>
+          <button class="btn ghost" type="button" id="f-photo-remove" hidden>Entfernen</button>
+        </div>
+      </div>
+      <label class="field full">Notizen<textarea id="f-notes" rows="2" placeholder="z. B. gekauft bei Black-Friday-Aktion"></textarea></label>
+    </div>
+    <div class="error-text" id="set-form-error" role="alert"></div>
+    <div class="dialog-actions">
+      <button class="btn" type="button" id="set-cancel">Abbrechen</button>
+      <button class="btn primary" type="submit" id="set-submit">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="scan-dialog" class="scan" aria-label="Code scannen">
+  <div class="scan-stage">
+    <video id="scan-video" playsinline muted></video>
+    <div class="scan-frame" aria-hidden="true"></div>
+    <p class="scan-hint" id="scan-hint">Halte den kleinen quadratischen Code in den Rahmen</p>
+  </div>
+  <div class="scan-bar">
+    <label class="btn">Foto statt Live-Bild<input id="scan-photo" type="file" accept="image/*" capture="environment" hidden></label>
+    <button class="btn primary" type="button" id="scan-close">Schließen</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
